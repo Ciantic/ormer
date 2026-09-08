@@ -2,3 +2,4 @@ deno.lock
 node_modules
 pnpm-lock.yaml
 .pnpm-store
+AGENTS.md
