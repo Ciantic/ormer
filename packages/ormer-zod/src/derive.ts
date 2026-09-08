@@ -292,12 +292,6 @@ export function deriveColumn<
   }
 
   if (node instanceof z.ZodNumberFormat) {
-    // z.int() / z.float32() / z.float64() / z.int32() / z.uint32()
-    //
-    // Distinguish by the format string on the definition, only available at
-    // runtime.
-    //
-    // This is not possible at the type-level: https://github.com/colinhacks/zod/issues/6045
     const format = node._zod.def.format;
     if (format === "float32") {
       return chooser(["float32", pgParamsBase]);

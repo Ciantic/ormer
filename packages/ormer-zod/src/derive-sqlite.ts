@@ -1,13 +1,11 @@
 import { sqlite, table } from "ormer";
 import type { ColumnType, ColumnTypeSingualr, Params, Table } from "ormer";
-import { z } from "zod";
+import { z, ZodBigIntFormat, ZodNumberFormat } from "zod";
 import type {
   ZodDbTableName,
   ZodDbNavigate,
   ZodDbParams,
   ZodDbSqliteColumnType,
-  ZodBigIntFormatVal,
-  ZodNumberFormatVal,
   NaiveDatetime,
   ZodSafeInt,
   ZodMaxLengthVal,
@@ -54,13 +52,12 @@ type DeriveBaseSqliteColumn<T extends ZodType> =
   : T extends z.ZodISODateTime ? ColumnTypeSingualr<"text">
 
 
-  // Custom workarounds because of this: https://github.com/colinhacks/zod/issues/6045
   // Number formats via z.int32()
-  : T extends ZodNumberFormatVal<"safeint"> ? ColumnTypeSingualr<"integer">
-  : T extends ZodNumberFormatVal<"int32"> ? ColumnTypeSingualr<"integer">
-  : T extends ZodNumberFormatVal<"uint32"> ? ColumnTypeSingualr<"integer">
-  : T extends ZodNumberFormatVal<"float32"> ? ColumnTypeSingualr<"real">
-  : T extends ZodNumberFormatVal<"float64"> ? ColumnTypeSingualr<"real">
+  : T extends ZodNumberFormat<"safeint"> ? ColumnTypeSingualr<"integer">
+  : T extends ZodNumberFormat<"int32"> ? ColumnTypeSingualr<"integer">
+  : T extends ZodNumberFormat<"uint32"> ? ColumnTypeSingualr<"integer">
+  : T extends ZodNumberFormat<"float32"> ? ColumnTypeSingualr<"real">
+  : T extends ZodNumberFormat<"float64"> ? ColumnTypeSingualr<"real">
 
   // Number formats via z.number().int32()
   : T extends ZodNumberDbFormat<"int32"> ? ColumnTypeSingualr<"integer">
@@ -73,8 +70,8 @@ type DeriveBaseSqliteColumn<T extends ZodType> =
   : T extends ZodNumberDbFormat<"uint16"> ? ColumnTypeSingualr<"integer">
 
   // Bigints (via z.int64() etc)
-  : T extends ZodBigIntFormatVal<"int64"> ? { type: "ERROR" }
-  : T extends ZodBigIntFormatVal<"uint64"> ? { type: "ERROR" }
+  : T extends ZodBigIntFormat<"int64"> ? { type: "ERROR" }
+  : T extends ZodBigIntFormat<"uint64"> ? { type: "ERROR" }
   
   // Bigints (via z.bigint().int64() etc)
   : T extends ZodBigIntDbFormat<"int64"> ? { type: "ERROR" }

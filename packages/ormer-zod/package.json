@@ -13,7 +13,7 @@
   "type": "module",
   "dependencies": {
     "ormer": "workspace:*",
-    "zod": "^4.4.3"
+    "zod": "^4.5.4"
   },
   "devDependencies": {
     "@duckdb/node-api": "1.5.2-r.1",

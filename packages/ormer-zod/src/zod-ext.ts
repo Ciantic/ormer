@@ -177,16 +177,6 @@ export type ZodBigIntDbFormat<
   def: { dbformat: F };
 };
 
-export type ZodNumberFormatVal<
-  F extends "safeint" | "int32" | "uint32" | "float32" | "float64",
-> = {
-  _zod: { def: { format: F } };
-};
-
-export type ZodBigIntFormatVal<F extends "int64" | "uint64"> = {
-  _zod: { def: { format: F } };
-};
-
 export type ZodMaxLengthVal<T extends number> = {
   maxLength: T;
 };
@@ -254,39 +244,6 @@ declare module "zod" {
     uint64(): this & ZodBigIntDbFormat<"uint64">;
     uint128(): this & ZodBigIntDbFormat<"uint128">;
     int128(): this & ZodBigIntDbFormat<"int128">;
-  }
-
-  namespace z {
-    // Patch Zod ZodNumberFormat's https://github.com/colinhacks/zod/issues/6045
-    // z.int() standalone constructor — returns ZodNumberFormat
-    export function int(
-      params?: string | z.core.$ZodNumberFormatParams,
-    ): ZodNumberFormat & ZodNumberFormatVal<"safeint">;
-
-    export function int32(
-      params?: string | z.core.$ZodNumberFormatParams,
-    ): ZodNumberFormat & ZodNumberFormatVal<"int32">;
-
-    export function uint32(
-      params?: string | z.core.$ZodNumberFormatParams,
-    ): ZodNumberFormat & ZodNumberFormatVal<"uint32">;
-
-    export function float32(
-      params?: string | z.core.$ZodNumberFormatParams,
-    ): ZodNumberFormat & ZodNumberFormatVal<"float32">;
-
-    export function float64(
-      params?: string | z.core.$ZodNumberFormatParams,
-    ): ZodNumberFormat & ZodNumberFormatVal<"float64">;
-
-    // Patch Zod ZodBigIntFormat's https://github.com/colinhacks/zod/issues/6045
-    export function int64(
-      params?: string | z.core.$ZodBigIntFormatParams,
-    ): ZodBigIntFormat & ZodBigIntFormatVal<"int64">;
-
-    export function uint64(
-      params?: string | z.core.$ZodBigIntFormatParams,
-    ): ZodBigInt & ZodBigIntFormatVal<"uint64">;
   }
 }
 

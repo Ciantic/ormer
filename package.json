@@ -5,6 +5,7 @@
   "scripts": {
     "test": "pnpm -r --filter '!ormer-experiments' test",
     "check": "pnpm -r check",
+    "build-docs": "pnpm --filter ormer-docs build",
     "format": "pnpm -r format",
     "format:check": "pnpm -r format:check"
   }

@@ -1,13 +1,11 @@
 import { pg, table } from "ormer";
 import type { ColumnType, ColumnTypeSingualr, Params, Table } from "ormer";
-import { z } from "zod";
+import { z, ZodBigIntFormat, ZodNumberFormat } from "zod";
 import type {
   ZodDbTableName,
   ZodDbNavigate,
   ZodDbParams,
   ZodDbPgColumnType,
-  ZodBigIntFormatVal,
-  ZodNumberFormatVal,
   NaiveDatetime,
   ZodSafeInt,
   ZodMaxLengthVal,
@@ -50,13 +48,12 @@ type DeriveBaseColumn<T extends ZodType> =
   : T extends NaiveDatetime ? ColumnTypeSingualr<"timestamp">
   : T extends z.ZodISODateTime ? { type: "ERROR" } // Not supported, see test cases
 
-  // Custom workarounds because of this: https://github.com/colinhacks/zod/issues/6045
   // Number formats via z.int32()
-  : T extends ZodNumberFormatVal<"safeint"> ? ColumnTypeSingualr<"int4"> 
-  : T extends ZodNumberFormatVal<"int32"> ? ColumnTypeSingualr<"int4">
-  : T extends ZodNumberFormatVal<"uint32"> ? { type: "ERROR" } // No symmetric PG mapping
-  : T extends ZodNumberFormatVal<"float32"> ? ColumnTypeSingualr<"float4">
-  : T extends ZodNumberFormatVal<"float64"> ? ColumnTypeSingualr<"float8">
+  : T extends ZodNumberFormat<"safeint"> ? ColumnTypeSingualr<"int4"> 
+  : T extends ZodNumberFormat<"int32"> ? ColumnTypeSingualr<"int4">
+  : T extends ZodNumberFormat<"uint32"> ? { type: "ERROR" } // No symmetric PG mapping
+  : T extends ZodNumberFormat<"float32"> ? ColumnTypeSingualr<"float4">
+  : T extends ZodNumberFormat<"float64"> ? ColumnTypeSingualr<"float8">
 
   // Number formats via z.number().int32()
   : T extends ZodNumberDbFormat<"int32"> ? ColumnTypeSingualr<"int4">
@@ -69,8 +66,8 @@ type DeriveBaseColumn<T extends ZodType> =
   : T extends ZodNumberDbFormat<"uint16"> ? { type: "ERROR" } // No symmetric PG mapping
 
   // Bigints (via z.int64() etc)
-  : T extends ZodBigIntFormatVal<"int64"> ? ColumnTypeSingualr<"int8">
-  : T extends ZodBigIntFormatVal<"uint64"> ? { type: "ERROR" } // No symmetric PG mapping
+  : T extends ZodBigIntFormat<"int64"> ? ColumnTypeSingualr<"int8">
+  : T extends ZodBigIntFormat<"uint64"> ? { type: "ERROR" } // No symmetric PG mapping
   
   // Bigints (via z.bigint().int64() etc)
   : T extends ZodBigIntDbFormat<"int64"> ? ColumnTypeSingualr<"int8">
